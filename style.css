@@ -5,7 +5,7 @@ body{
     justify-content:center;
     align-items:center;
     height:100vh;
-    background:#1e1e2f;
+    background:#91919a;
     font-family:Arial, Helvetica, sans-serif;
 
 
@@ -14,12 +14,18 @@ body{
 
 .stopwatch{
     text-align:center;
-   background-color: rgba(0, 0, 0, 0.5); 
+   background-color: rgba(10, 7, 7, 0.808); 
   color: #fff; 
     padding:40px;
     border-radius:12px;
     box-shadow:0 0 15px rgba(0,0,0,0.3);
 }
+h2{
+    
+    font-size:50px;
+    color:red;
+}
+
 
 .stopwatch h1{
     font-size:50px;
@@ -35,5 +41,19 @@ body{
 
 .button img:hover{
     transform:scale(1.1);
+}
+
+
+/* 📱 Mobile Screen */
+@media (max-width:600px){
+
+    .stopwatch h1{
+        font-size:35px;
+    }
+
+    .button img{
+        width:45px;
+        margin:8px;
+    }
 }
 
