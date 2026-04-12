@@ -1,6 +1,6 @@
 
 
-body{
+.div{
     display:flex;
     justify-content:center;
     align-items:center;
@@ -43,8 +43,6 @@ h2{
     transform:scale(1.1);
 }
 
-
-/* 📱 Mobile Screen */
 @media (max-width:600px){
 
     .stopwatch h1{

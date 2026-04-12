@@ -1,60 +1,60 @@
 let display = document.querySelector(".stopwatch h1");
-let startBtn = document.querySelectorAll(".button img")[1];
-let stopBtn = document.querySelectorAll(".button img")[0];
-let resetBtn = document.querySelectorAll(".button img")[2];
 
-let milliseconds = 0;
+let buttons = document.querySelectorAll(".button img");
+let stopBtn = buttons[0];
+let startBtn = buttons[1];
+let resetBtn = buttons[2];
+
+let ms = 0;
 let seconds = 0;
 let minutes = 0;
 let hours = 0;
 let timer = null;
 
-function updateDisplay(){
-    let h = hours < 10 ? "0" + hours : hours;
-    let m = minutes < 10 ? "0" + minutes : minutes;
-    let s = seconds < 10 ? "0" + seconds : seconds;
-    let ms = milliseconds < 10 ? "00" + milliseconds :
-             milliseconds < 100 ? "0" + milliseconds :
-             milliseconds;
+function updateDisplay() {
+    let h = String(hours).padStart(2, "0");
+    let m = String(minutes).padStart(2, "0");
+    let s = String(seconds).padStart(2, "0");
+    let milli = String(ms).padStart(2, "0");
 
-    display.innerHTML = `${h}:${m}:${s}:${ms}`;
+    display.innerHTML = `${h}:${m}:${s}:${milli}`;
 }
 
-function startTimer(){
-    if(timer !== null) return;
+function startTimer() {
+    if (timer !== null) return;
 
     timer = setInterval(() => {
 
-        milliseconds += 10;
+        ms++;  // 0 → 99
 
-        if(milliseconds == 1000){
-            milliseconds = 0;
+        if (ms == 100) {
+            ms = 0;
             seconds++;
         }
 
-        if(seconds == 60){
+        if (seconds == 60) {
             seconds = 0;
             minutes++;
         }
 
-        if(minutes == 60){
+        if (minutes == 60) {
             minutes = 0;
             hours++;
         }
 
         updateDisplay();
 
-    },10);
+    }, 10); // 10ms = fast update
 }
 
-function stopTimer(){
+function stopTimer() {
     clearInterval(timer);
     timer = null;
 }
 
-function resetTimer(){
+function resetTimer() {
     stopTimer();
-    milliseconds = 0;
+    ms = 0;
     seconds = 0;
     minutes = 0;
     hours = 0;
